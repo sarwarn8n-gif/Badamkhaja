@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ঐতিহ্যের স্বাদে বাদামের খাজা</title>
+    <style>
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+        /* CSS Variables for easier theme management */
+        :root {
+            --primary-color: #c55a11;
+            --secondary-color: #f4b183;
+            --dark-color: #333;
+            --light-color: #fff;
+            --background-color: #fff8f2;
+            --text-color: #5c3d2e;
+            --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* General Body Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container for centering content */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+        
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        h2 {
+           font-size: 2.5rem;
+           text-align: center;
+           margin-bottom: 2rem;
+           color: var(--primary-color);
+        }
+
+        /* Animation Section: Elements will fade in as they are scrolled into view */
+        .animated {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animated.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Header & Logo */
+        .header {
+            background: var(--background-color);
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            min-height: 80vh;
+            background: url('https://i.ibb.co/SXxGtWD5/Peanut-Chikki-Cook-With-Manali.jpg') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: var(--light-color);
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInFromLeft 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: slideInFromRight 1s ease-out;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--light-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            background: #a04508;
+            transform: translateY(-3px);
+        }
+
+        /* Product Details Section */
+        .product-details {
+            padding: 4rem 0;
+            background: var(--light-color);
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .details-text .feature {
+            margin-bottom: 1.5rem;
+        }
+        
+        .details-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .product-gallery img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .product-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 4rem 0;
+        }
+        
+        .price-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .price-card {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            width: 300px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+        
+        .price-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+        
+        .price-card h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+        
+        .price-card .price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+        
+        /* Order Form Section */
+        .order-section {
+            padding: 4rem 0;
+            background: var(--light-color);
+        }
+        
+        .order-form-container {
+            max-width: 700px;
+            margin: auto;
+            padding: 2.5rem;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .product-selection {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .product-option {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .product-option img {
+            width: 100%;
+            max-width: 100px;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-option.selected {
+            border-color: var(--primary-color);
+            background: #fff8f2;
+            box-shadow: 0 0 15px rgba(197, 90, 17, 0.3);
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            padding: 4rem 0;
+        }
+        
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .review-card {
+            flex: 0 0 100%;
+            background: var(--light-color);
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .review-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+        
+        .review-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .review-card h4 {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        /* Contact Bar (Fixed) */
+        .contact-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        .contact-bar:hover {
+            transform: scale(1.1);
+        }
+
+        /* Contact Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1001;
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .popup-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .popup-content {
+            background: var(--light-color);
+            padding: 2rem 3rem;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+        .popup-overlay.show .popup-content {
+             transform: scale(1);
+        }
+
+        .popup-content h3 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .popup-content a {
+            display: block;
+            margin-bottom: 1rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        /* Keyframe animations for Hero text */
+        @keyframes slideInFromLeft {
+            0% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInFromRight {
+            0% { transform: translateX(100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .product-gallery {
+                order: -1; /* Image appears on top on mobile */
+            }
+            .product-selection {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <p>সম্পূর্ণ ঘরোয়া পরিবেশে তৈরি। কোনো কৃত্রিম রং বা প্রিজারভেটিভ নেই। সারাদেশে ক্যাশ অন ডেলিভারি!</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://i.ibb.co/g206Gf7/2c8867e4-7695-40de-9f66-ac8f8306f3e7.jpg" alt="Logo Image">
+                <span>খাঁটি স্বাদের খাজা</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ঐতিহ্যের স্বাদ, আপনার হাতের মুঠোয়</h1>
+            <p>খাঁটি গুড় এবং সেরা মানের বাদামে তৈরি, যা আপনাকে দেবে এক অসাধারণ অনুভূতি।</p>
+            <a href="#order-form" class="btn">এখনই অর্ডার করুন</a>
+        </div>
+    </section>
+
+    <!-- Product Details Section -->
+    <section class="product-details">
+        <div class="container">
+            <h2 class="animated">কেন আমাদের বাদামের খাজা সেরা?</h2>
+            <div class="details-grid">
+                <div class="details-text animated" style="transition-delay: 0.2s;">
+                    <div class="feature">
+                        <h3>খাঁটি দেশি উপাদান</h3>
+                        <p>আমরা সেরা মানের দেশি বাদাম এবং প্রাকৃতিক আখের গুড় ব্যবহার করি, যা এর স্বাদকে অতুলনীয় করে তোলে।</p>
+                    </div>
+                    <div class="feature">
+                        <h3>স্বাস্থ্যকর ও পুষ্টিকর</h3>
+                        <p>এটি সম্পূর্ণ প্রাকৃতিক এবং পুষ্টিগুণে ভরপুর। শিশুদের জন্য এটি একটি চমৎকার স্বাস্থ্যকর নাস্তা।</p>
+                    </div>
+                     <div class="feature">
+                        <h3>সর্বোচ্চ পরিচ্ছন্নতা</h3>
+                        <p>আমরা সর্বোচ্চ স্বাস্থ্যবিধি এবং পরিচ্ছন্নতা মেনে প্রতিটি খাজা তৈরি করি, যা আপনার স্বাস্থ্য সুরক্ষা নিশ্চিত করে।</p>
+                    </div>
+                </div>
+                <div class="product-gallery animated" style="transition-delay: 0.4s;">
+                    <img src="https://i.ibb.co/gZMWfBv2/Kadalai-Mittai-Cake-Broken.jpg" alt="বাদামের খাজা">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2 class="animated">আপনার পছন্দের প্যাকেট বেছে নিন</h2>
+            <div class="price-cards">
+                <div class="price-card animated">
+                    <img src="https://i.ibb.co/23CDJQNY/23a9f1d5-c80c-422a-9bf6-5447fc1a16f7.jpg" alt="500 gram package">
+                    <h3>৫০০ গ্রাম প্যাকেট</h3>
+                    <div class="price">৳ ৬৫০</div>
+                    <a href="#order-form" class="btn">অর্ডার করুন</a>
+                </div>
+                <div class="price-card animated" style="transition-delay: 0.2s;">
+                    <img src="https://i.ibb.co/4wqC4Gv7/31b11458-21a2-4937-a346-a2ed9d569b64.jpg" alt="1 kg package">
+                    <h3>১ কেজি প্যাকেট</h3>
+                    <div class="price">৳ ১২০০</div>
+                    <a href="#order-form" class="btn">অর্ডার করুন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Order Form Section -->
+    <section id="order-form" class="order-section">
+        <div class="container">
+            <div class="order-form-container animated">
+                <h2>আপনার অর্ডারটি কনফার্ম করুন</h2>
+                <form id="khajaOrderForm">
+                    <div class="form-group">
+                        <label for="name">আপনার নাম</label>
+                        <input type="text" id="name" placeholder="এখানে আপনার সম্পূর্ণ নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">মোবাইল নাম্বার</label>
+                        <input type="tel" id="mobile" placeholder="আপনার ১১ সংখ্যার মোবাইল নাম্বার দিন" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">সম্পূর্ণ ঠিকানা</label>
+                        <input type="text" id="address" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা" required>
+                    </div>
+                    <div class="form-group">
+                        <label>প্যাকেট বাছাই করুন</label>
+                        <div class="product-selection">
+                            <div class="product-option" data-value="500g">
+                                <img src="https://i.ibb.co/23CDJQNY/23a9f1d5-c80c-422a-9bf6-5447fc1a16f7.jpg" alt="500 gram">
+                                <strong>৫০০ গ্রাম</strong><br>৳ ৬৫০
+                            </div>
+                            <div class="product-option" data-value="1kg">
+                                <img src="https://i.ibb.co/4wqC4Gv7/31b11458-21a2-4937-a346-a2ed9d569b64.jpg" alt="1 kg">
+                                <strong>১ কেজি</strong><br>৳ ১২০০
+                            </div>
+                        </div>
+                        <input type="hidden" id="selectedProduct" name="selectedProduct" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem;">অর্ডার কনফার্ম করুন</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="animated">আমাদের গ্রাহকদের মতামত</h2>
+            <div class="slider-container animated">
+                <div class="slider">
+                    <div class="review-card">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer 1">
+                        <p>"বাদামের খাজাটা মুখে দিতেই মন ভালো হয়ে গেলো! এতো খাঁটি স্বাদ আমি আগে কখনো পাইনি। ধন্যবাদ আপনাদের।"</p>
+                        <h4>- মোঃ আশিকুর রহমান</h4>
+                    </div>
+                     <div class="review-card">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer 2">
+                        <p>"আমার বাচ্চারা বাইরের কেনা খাবার খেতে চাইতো না। কিন্তু আপনাদের খাজাটা তাদের খুব পছন্দ হয়েছে। খুবই স্বাস্থ্যকর!"</p>
+                        <h4>- সুমাইয়া আক্তার</h4>
+                    </div>
+                     <div class="review-card">
+                        <img src="https://randomuser.me/api/portraits/men/51.jpg" alt="Customer 3">
+                        <p>"অফিসের সহকর্মীদের জন্য নিয়েছিলাম, সবাই খুব প্রশংসা করেছে। প্যাকেজিংটাও দারুণ ছিল। আবার অর্ডার করবো।"</p>
+                        <h4>- জাহিদ হাসান</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Bar -->
+    <div class="contact-bar" id="contactBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </div>
+
+    <!-- Contact Popup -->
+    <div class="popup-overlay" id="contactPopup">
+        <div class="popup-content">
+            <span class="close-btn" id="closePopupBtn">&times;</span>
+            <h3>যোগাযোগ করুন</h3>
+            <a href="https://wa.me/8801XXXXXXXXX" target="_blank">WhatsApp: +8801XXXXXXXXX</a>
+            <a href="mailto:your.email@example.com">Email: your.email@example.com</a>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Scroll Animation Logic
+            const animatedElements = document.querySelectorAll('.animated');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+
+            // Product Selection Logic in Form
+            const productOptions = document.querySelectorAll('.product-option');
+            const selectedProductInput = document.getElementById('selectedProduct');
+
+            productOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    productOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedProductInput.value = this.dataset.value;
+                });
+            });
+
+
+            // Order Form Submission
+            const orderForm = document.getElementById('khajaOrderForm');
+            orderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!selectedProductInput.value) {
+                    alert('অনুগ্রহ করে একটি প্যাকেট বাছাই করুন।');
+                    return;
+                }
+                
+                const name = document.getElementById('name').value;
+                const mobile = document.getElementById('mobile').value;
+                const address = document.getElementById('address').value;
+                const product = selectedProductInput.value;
+                
+                // You can replace this alert with an actual API call (fetch) to your server
+                alert(`ধন্যবাদ, ${name}!\nআপনার অর্ডারটি গ্রহণ করা হয়েছে।\n\nপণ্য: ${product}\nমোবাইল: ${mobile}\nঠিকানা: ${address}\n\nআমরা শীঘ্রই আপনার সাথে যোগাযোগ করবো।`);
+                
+                orderForm.reset();
+                productOptions.forEach(opt => opt.classList.remove('selected'));
+            });
+            
+
+            // Review Slider Logic
+            const slider = document.querySelector('.slider');
+            const slides = document.querySelectorAll('.review-card');
+            let currentIndex = 0;
+            const slideWidth = slides[0].clientWidth;
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+            // Auto-slide every 5 seconds
+            setInterval(nextSlide, 5000);
+            
+            
+            // Contact Popup Logic
+            const contactBtn = document.getElementById('contactBtn');
+            const contactPopup = document.getElementById('contactPopup');
+            const closePopupBtn = document.getElementById('closePopupBtn');
+
+            contactBtn.addEventListener('click', () => {
+                contactPopup.classList.add('show');
+            });
+            
+            closePopupBtn.addEventListener('click', () => {
+                contactPopup.classList.remove('show');
+            });
+            
+            // Close popup when clicking outside the content
+            contactPopup.addEventListener('click', (e) => {
+                if(e.target === contactPopup) {
+                    contactPopup.classList.remove('show');
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
